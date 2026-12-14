@@ -1,0 +1,8 @@
+Rows: 300,000
+Workload: 6 aggregations, filter = 2025-10-01..2026-03-31, 3 outlets, 2 order types; 20 runs
+
+engine        load (s)  refresh p50 (ms)  refresh max (ms)
+pandas            0.05              36.1              44.1
+sqlite            1.32             516.4             547.0
+duckdb            0.16              66.4              83.0
+duckdb+enum       0.26              32.6              39.7

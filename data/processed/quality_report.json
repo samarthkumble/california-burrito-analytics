@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-14T16:49:26+00:00",
+  "source_file": "data.xlsx",
+  "rows_in": 300000,
+  "rows_out": 300000,
+  "rows_rejected": 0,
+  "reject_reasons": {
+    "null_required_field": 0,
+    "non_positive_quantity": 0,
+    "negative_price": 0
+  },
+  "exact_duplicates_removed": 0,
+  "inconsistent_bills": {
+    "outlet": 0,
+    "brand": 0,
+    "order_ts": 0,
+    "order_type": 0,
+    "settlement": 0
+  },
+  "bills": 110478,
+  "complimentary_lines": 8611,
+  "complimentary_items": [
+    "Dip - BBQ",
+    "Dip - Mayo"
+  ],
+  "zero_value_bills": 591,
+  "date_min": "2025-06-17T11:02:40",
+  "date_max": "2026-06-16T23:48:34",
+  "distinct": {
+    "outlet": 6,
+    "brand": 1,
+    "category": 7,
+    "item": 45,
+    "order_type": 3,
+    "settlement": 4
+  },
+  "timings_s": {
+    "read_excel": 3.57,
+    "total": 4.22
+  },
+  "parquet_bytes": 3035655
+}

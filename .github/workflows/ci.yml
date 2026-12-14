@@ -36,10 +36,10 @@ jobs:
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t burger-town-analytics .
+      - run: docker build -t california-burrito-analytics .
       - name: Smoke test the image
         run: |
-          docker run -d -p 8000:8000 --name app burger-town-analytics
+          docker run -d -p 8000:8000 --name app california-burrito-analytics
           for i in $(seq 1 30); do curl -fs localhost:8000/api/health && break; sleep 1; done
           curl -fs "localhost:8000/api/dashboard?outlet=MG%20Road" > /dev/null
-          curl -fs localhost:8000/ | grep -q "Burger Town Analytics"
+          curl -fs localhost:8000/ | grep -q "California Burrito"

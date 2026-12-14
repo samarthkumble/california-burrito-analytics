@@ -2,7 +2,7 @@
 # and deploys one web service; redeploys on every push to main.
 services:
   - type: web
-    name: burger-town-analytics
+    name: california-burrito-analytics
     runtime: docker
     plan: free
     region: singapore

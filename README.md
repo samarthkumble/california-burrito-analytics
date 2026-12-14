@@ -1,6 +1,8 @@
-# Burger Town Analytics
+# California Burrito · Sales Analytics Dashboard
 
-An analytics dashboard for **300,000 restaurant line items** (110,478 orders across 6 Bengaluru outlets, 17 Jun 2025 – 16 Jun 2026).
+Take-home assessment for **California Burrito**: an analytics dashboard built from the provided dataset of **300,000 restaurant line items** (110,478 orders across 6 Bengaluru outlets, 17 Jun 2025 – 16 Jun 2026).
+
+> The dataset labels every order with the brand **"Burger Town"**, so the dashboard shows that value exactly as it appears in the data.
 
 **Live app:** `https://<your-service>.onrender.com` ← _replace after deploying_
 **Stack:** Python ETL → Parquet → **DuckDB** (in-process) → **FastAPI** → **React + Recharts**, shipped as one Docker service on Render.
@@ -40,8 +42,8 @@ _Measured on a 2-vCPU Linux container; see [Performance](#performance)._
 **Prerequisites:** Python 3.11+, Node 20+.
 
 ```bash
-git clone https://github.com/samarthkumble/burger-town-analytics.git   # adjust to your repo name
-cd burger-town-analytics
+git clone https://github.com/samarthkumble/california-burrito-analytics.git
+cd california-burrito-analytics
 
 # 1. Backend
 python -m venv .venv
@@ -72,7 +74,7 @@ python etl/build_dataset.py --input data/raw/data.xlsx --out data/processed
 ```bash
 cd frontend && npm run build && cd ../backend
 uvicorn app.main:app --port 8000     # http://localhost:8000
-# or: docker build -t bta . && docker run -p 8000:8000 bta
+# or: docker build -t cb-analytics . && docker run -p 8000:8000 cb-analytics
 ```
 
 **Tests and benchmark:**

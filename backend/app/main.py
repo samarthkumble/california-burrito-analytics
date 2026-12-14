@@ -43,7 +43,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Burger Town Analytics API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="California Burrito Sales Analytics API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 if os.environ.get("CORS_ORIGINS"):  # only needed if the frontend is hosted separately
     app.add_middleware(

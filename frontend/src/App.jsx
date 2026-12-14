@@ -89,10 +89,11 @@ export default function App() {
             <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--series-1)" /><rect x="7" y="18" width="4" height="7" rx="1" fill="#fff" /><rect x="14" y="12" width="4" height="13" rx="1" fill="#fff" /><rect x="21" y="7" width="4" height="18" rx="1" fill="#fff" /></svg>
           </div>
           <div>
-            <h1>Burger Town Analytics</h1>
+            <h1>California Burrito · Sales Analytics</h1>
             {meta && (
               <p className="muted small">
-                {num(meta.total_rows)} line items · {num(meta.total_orders)} orders · {meta.options.outlet.length} outlets ·{" "}
+                {num(meta.total_rows)} line items · {num(meta.total_orders)} orders · {meta.options.outlet.length} outlets ·
+                brand in data: {meta.brands.join(", ")} ·{" "}
                 {fmtDate(meta.date_min)} – {fmtDate(meta.date_max)}
               </p>
             )}

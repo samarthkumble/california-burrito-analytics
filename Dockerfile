@@ -25,5 +25,5 @@ USER appuser
 WORKDIR /app/backend
 EXPOSE 8000
 # Render/Railway/Fly inject $PORT. One worker: the dataset lives in process
-# memory (~40 MB) and DuckDB already parallelises each query internally.
+# memory (~16 MB in DuckDB) and DuckDB already parallelises each query internally.
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]

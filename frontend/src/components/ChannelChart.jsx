@@ -28,7 +28,6 @@ export default function ChannelChart({ data, allSettlements }) {
     return row;
   });
   const present = allSettlements.filter((s) => data.channel_matrix.some((r) => r.settlement === s));
-  const byType = Object.fromEntries(data.by_order_type.map((r) => [r.key, r]));
 
   return (
     <section className="card" aria-labelledby="channel-h">
@@ -67,7 +66,6 @@ export default function ChannelChart({ data, allSettlements }) {
                 {present.map((s) => (
                   <th key={s}><i className="swatch" style={{ background: colorFor(s, allSettlements) }} /> {s.replace("Cash/Card/Coupon", "Cash/Card")}</th>
                 ))}
-                <th>AOV</th>
               </tr>
             </thead>
             <tbody>
@@ -75,7 +73,6 @@ export default function ChannelChart({ data, allSettlements }) {
                 <tr key={r.order_type}>
                   <td>{r.order_type}</td>
                   {present.map((s) => <td key={s}>{r[s] ? num(r[s]) : "–"}</td>)}
-                  <td>₹{num(byType[r.order_type]?.aov)}</td>
                 </tr>
               ))}
             </tbody>

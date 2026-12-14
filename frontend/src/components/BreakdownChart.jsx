@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { dec, money, num } from "../lib/format.js";
+import { dec, money, moneyAxis, num } from "../lib/format.js";
 
 function BreakdownTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
@@ -33,7 +33,7 @@ export default function BreakdownChart({ id, title, subtitle, rows }) {
           <ResponsiveContainer>
             <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, left: 0, bottom: 0 }} barCategoryGap={8}>
               <CartesianGrid horizontal={false} stroke="var(--grid)" />
-              <XAxis type="number" tickFormatter={(v) => money(v)} tick={{ fill: "var(--text-2)", fontSize: 11 }}
+              <XAxis type="number" tickFormatter={moneyAxis} tick={{ fill: "var(--text-2)", fontSize: 11 }}
                 axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="key" width={118} tick={{ fill: "var(--text-1)", fontSize: 12 }}
                 axisLine={{ stroke: "var(--axis)" }} tickLine={false} />

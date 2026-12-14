@@ -9,6 +9,14 @@ export function money(v, { compact = true } = {}) {
   return `₹${inr.format(v)}`;
 }
 
+/** Axis ticks: one unit family per axis so ₹60,000 never sits under ₹1.2 L. */
+export function moneyAxis(v) {
+  if (v === 0) return "₹0";
+  if (Math.abs(v) >= 1e7) return `₹${+(v / 1e7).toFixed(2)} Cr`;
+  if (Math.abs(v) >= 1e4) return `₹${+(v / 1e5).toFixed(2)} L`;
+  return `₹${inr.format(v)}`;
+}
+
 export const num = (v) => (v == null ? "–" : inr.format(v));
 export const dec = (v) => (v == null ? "–" : inr2.format(v));
 export const pct = (v, digits = 1) => (v == null ? "–" : `${v.toFixed(digits)}%`);

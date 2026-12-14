@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { dec, fmtPeriod, fmtPeriodLong, money, num } from "../lib/format.js";
+import { dec, fmtPeriod, fmtPeriodLong, money, moneyAxis, num } from "../lib/format.js";
 
 const METRICS = {
-  revenue: { label: "Revenue", fmt: (v) => money(v, { compact: false }), axis: (v) => money(v) },
+  revenue: { label: "Revenue", fmt: (v) => money(v, { compact: false }), axis: moneyAxis },
   orders: { label: "Orders", fmt: num, axis: num },
   aov: { label: "Avg order value", fmt: (v) => `₹${dec(v)}`, axis: (v) => `₹${num(v)}` },
 };

@@ -97,7 +97,7 @@ def generate(d: dict) -> list[dict]:
         if sw and zo:
             lead, lag = (sw, zo) if sw["revenue"] >= zo["revenue"] else (zo, sw)
             detail += (f" {lead['key'].replace('Pay', '')} and {lag['key'].replace('Pay', '')} are near-even "
-                       f"({lead['share']:.1f}% vs {lag['share']:.1f}% of revenue), so neither platform has leverage."
+                       f"({lead['share']:.1f}% vs {lag['share']:.1f}% of revenue)."
                        if lead["share"] - lag["share"] < 2 else
                        f" {lead['key'].replace('Pay', '')} leads {lag['key'].replace('Pay', '')} "
                        f"({lead['share']:.1f}% vs {lag['share']:.1f}% of revenue).")

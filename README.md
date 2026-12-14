@@ -4,7 +4,8 @@ Take-home assessment for **California Burrito**: an analytics dashboard built fr
 
 > The dataset labels every order with the brand **"Burger Town"**, so the dashboard shows that value exactly as it appears in the data.
 
-**Live app:** `https://<your-service>.onrender.com` ← _replace after deploying_
+**Live app:** https://california-burrito-analytics.onrender.com — free tier, so the first visit after about 15 idle minutes can take up to a minute to wake up.
+
 **Stack:** Python ETL → Parquet → **DuckDB** (in-process) → **FastAPI** → **React + Recharts**, shipped as one Docker service on Render.
 
 ![Dashboard screenshot](docs/screenshot.jpg)
@@ -17,7 +18,7 @@ Take-home assessment for **California Burrito**: an analytics dashboard built fr
 | Payload per refresh | ~20 KB JSON, **~5 KB gzipped** |
 | Tests | 15 (API totals reconciled against an independent pandas computation) |
 
-_Measured on a 2-vCPU Linux container; see [Performance](#performance)._
+_Measured on a 2-vCPU Linux container. On the live free Render instance, which gets a fraction of one CPU, uncached refreshes take about 260–390 ms server time and cached ones about 2 ms. Details under Performance below._
 
 ---
 

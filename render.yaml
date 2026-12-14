@@ -1,0 +1,11 @@
+# Render Blueprint: New > Blueprint > pick this repo. Builds the Dockerfile
+# and deploys one web service; redeploys on every push to main.
+services:
+  - type: web
+    name: burger-town-analytics
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
